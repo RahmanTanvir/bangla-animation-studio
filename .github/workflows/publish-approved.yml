@@ -1,0 +1,61 @@
+name: Publish Approved Episode to YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "Exact episode_id to publish"
+        required: true
+      video_sha256:
+        description: "Exact first 16+ hex chars (or full) SHA-256 of the approved video"
+        required: true
+      privacy_status:
+        description: "YouTube privacy status"
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+        default: private
+      dry_run:
+        description: "Validate exact-hash gate & YouTube payload without uploading"
+        type: boolean
+        default: true
+
+jobs:
+  verify-hash-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STUDIO_ALLOW_PAID_BILLING: "false"
+      STUDIO_MAX_DAILY_SPEND_USD: "0.00"
+      STUDIO_REQUIRE_EXACT_HASH_APPROVAL: "true"
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Publisher Dependencies
+        run: |
+          pip install --quiet google-api-python-client google-auth-oauthlib google-auth-httplib2 requests
+
+      - name: Record Exact-Hash Human Approval
+        run: |
+          PYTHONPATH=. python pipelines/approval_cli.py approve "${{ inputs.episode_id }}" \
+            --video-sha "${{ inputs.video_sha256 }}" \
+            --reviewer "${{ github.actor }}" \
+            --comment "Approved via GitHub Actions workflow_dispatch run ${{ github.run_id }}"
+
+      - name: Publish to YouTube (Blocked Unless Exact-Hash Approved)
+        run: |
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          PYTHONPATH=. python pipelines/youtube_publisher.py "${{ inputs.episode_id }}" \
+            --privacy "${{ inputs.privacy_status }}" $DRY_FLAG

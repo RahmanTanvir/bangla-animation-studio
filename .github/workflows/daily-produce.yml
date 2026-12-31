@@ -1,0 +1,94 @@
+name: Daily Bangla Episode Production (Halts for Approval)
+
+on:
+  schedule:
+    # 02:00 UTC = 08:00 AM Bangladesh Time (Asia/Dhaka)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "Episode ID to build/package"
+        required: true
+        default: "ep_0001_v3_purono_trunk_ep1"
+      dry_run:
+        description: "Run preflight + QA + approval packager without full re-render"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  produce-and-request-approval:
+    # Scheduled runs stay safely paused until repo variable ENABLE_DAILY_AUTONOMOUS_PRODUCTION == 'true'
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_DAILY_AUTONOMOUS_PRODUCTION == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      STUDIO_ALLOW_PAID_BILLING: "false"
+      STUDIO_MAX_DAILY_SPEND_USD: "0.00"
+      STUDIO_REQUIRE_EXACT_HASH_APPROVAL: "true"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11 & Node 22
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg, Bangla Noto fonts, and Rhubarb Lip Sync
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core unzip curl
+          mkdir -p tools/rhubarb
+          curl -sL https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip -o /tmp/rhubarb.zip
+          unzip -qo /tmp/rhubarb.zip -d tools/rhubarb
+
+      - name: Restore Remotion & Scene Checkpoint Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            renderer/node_modules
+            qa/checkpoints
+            qa/scenes_v3
+          key: studio-cache-${{ hashFiles('renderer/package-lock.json') }}
+
+      - name: Install Python & Remotion dependencies
+        run: |
+          pip install --quiet pytest jsonschema pillow pydub pyyaml google-api-python-client google-auth-oauthlib requests
+          cd renderer && npm ci --silent
+
+      - name: Preflight Guardrails & Checkpointed Production
+        run: |
+          EP_ID="${{ inputs.episode_id || 'ep_0001_v3_purono_trunk_ep1' }}"
+          PYTHONPATH=. python pipelines/cloud_orchestrator.py --episode-id "$EP_ID" --preflight-only
+          if [ "${{ inputs.dry_run }}" != "true" ]; then
+            PYTHONPATH=. python pipelines/build_demo_v3.py --render-range 0 5
+            PYTHONPATH=. python pipelines/build_demo_v3.py --render-range 5 10 --concat
+          fi
+
+      - name: Emit Exact-Hash Approval Package
+        run: |
+          EP_ID="${{ inputs.episode_id || 'ep_0001_v3_purono_trunk_ep1' }}"
+          if [ -f "qa/${EP_ID}_metadata.json" ]; then
+            PYTHONPATH=. python pipelines/cloud_orchestrator.py \
+              --episode-id "$EP_ID" \
+              --emit-approval-request "qa/${EP_ID}_approval_request.md"
+          fi
+
+      - name: Upload QA & Approval Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-approval-bundle-${{ github.run_id }}
+          path: |
+            qa/*_approval_request.md
+            qa/*_metadata.json
+            qa/*_qa_report.json
+          if-no-files-found: warn
+          retention-days: 14

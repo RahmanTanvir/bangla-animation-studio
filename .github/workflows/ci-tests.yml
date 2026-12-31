@@ -1,0 +1,38 @@
+name: Studio CI Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest-and-guardrails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system media tools (FFmpeg, espeak-ng, Bangla fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-noto-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest jsonschema pillow pydub pyyaml yt-dlp google-api-python-client google-auth-oauthlib google-auth-httplib2 requests
+
+      - name: Run Studio QA & Guardrail Test Suite
+        env:
+          STUDIO_ALLOW_PAID_BILLING: "false"
+          STUDIO_MAX_DAILY_SPEND_USD: "0.00"
+          STUDIO_REQUIRE_EXACT_HASH_APPROVAL: "true"
+        run: |
+          PYTHONPATH=. pytest -v
