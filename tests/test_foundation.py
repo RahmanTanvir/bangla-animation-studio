@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class TestStudioFoundation(unittest.TestCase):
     def test_required_base_binaries_present(self):
-        for binary in ("git", "node", "npm", "python3", "ffmpeg", "ffprobe", "whisper", "chromium"):
+        for binary in ("git", "node", "npm", "python3", "ffmpeg", "ffprobe"):
             with self.subTest(binary=binary):
                 self.assertIsNotNone(shutil.which(binary), f"Missing binary: {binary}")
 

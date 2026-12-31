@@ -50,8 +50,62 @@ VOICE_CAST_PATH = ROOT / "config" / "voice_cast.json"
 STATE_PATH = ROOT / "config" / "episode_state.json"
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-SCRIPT_MODEL = "gemini-2.5-flash"
-TTS_MODEL = "gemini-2.5-flash-preview-tts"
+PREFERRED_SCRIPT_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-4-hydrogen",
+    "gemini-3.6-flash",
+    "gemini-3.1-flash-lite",
+    "gemini-helium",
+]
+PREFERRED_TTS_MODELS = [
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.1-flash-tts-preview",
+]
+_DISCOVERED_MODELS_CACHE: list[str] | None = None
+
+
+def discover_available_models(api_key: str) -> list[str]:
+    """Query Gemini API /v1beta/models dynamically so model deprecations never break daily runs."""
+    global _DISCOVERED_MODELS_CACHE
+    if _DISCOVERED_MODELS_CACHE is not None:
+        return _DISCOVERED_MODELS_CACHE
+    resp = requests.get(f"{GEMINI_API_BASE}?key={api_key}&pageSize=200", timeout=30)
+    resp.raise_for_status()
+    models = []
+    for m in resp.json().get("models", []):
+        methods = m.get("supportedGenerationMethods", [])
+        if "generateContent" in methods:
+            name = m.get("name", "").removeprefix("models/")
+            if name:
+                models.append(name)
+    _DISCOVERED_MODELS_CACHE = models
+    return models
+
+
+def select_script_model(api_key: str) -> str:
+    available = discover_available_models(api_key)
+    for pref in PREFERRED_SCRIPT_MODELS:
+        if pref in available:
+            return pref
+    for m in available:
+        if "flash" in m and "tts" not in m and "image" not in m and "live" not in m and "omni" not in m:
+            return m
+    if available:
+        return available[0]
+    return PREFERRED_SCRIPT_MODELS[0]
+
+
+def select_tts_model(api_key: str) -> str | None:
+    available = discover_available_models(api_key)
+    for pref in PREFERRED_TTS_MODELS:
+        if pref in available:
+            return pref
+    for m in available:
+        if "tts" in m:
+            return m
+    return None
 
 ALLOWED_BACKGROUNDS = [
     "env_tea_stall.jpg",
@@ -168,7 +222,9 @@ def build_script_prompt(ctx: dict) -> str:
 
 
 def call_gemini_script_api(prompt: str, api_key: str) -> dict:
-    url = f"{GEMINI_API_BASE}/{SCRIPT_MODEL}:generateContent?key={api_key}"
+    model_id = select_script_model(api_key)
+    print(f"[SCRIPT] Using active Gemini model: {model_id}")
+    url = f"{GEMINI_API_BASE}/{model_id}:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -290,7 +346,11 @@ def synthesize_scene_tts(scene: dict, voice_cast: dict[str, str], out_wav: Path,
             "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_cast.get(sp, "Charon")}}
         }
 
-    url = f"{GEMINI_API_BASE}/{TTS_MODEL}:generateContent?key={api_key}"
+    tts_model = select_tts_model(api_key)
+    if not tts_model:
+        raise RuntimeError("No Gemini TTS model available on this API key")
+    print(f"[TTS] Scene {scene['sceneId']} using active model: {tts_model}")
+    url = f"{GEMINI_API_BASE}/{tts_model}:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt_text}]}],
         "generationConfig": {
@@ -316,7 +376,15 @@ def synthesize_scene_tts(scene: dict, voice_cast: dict[str, str], out_wav: Path,
         except Exception as exc:
             last_err = exc
             time.sleep(3 * attempt)
-    raise RuntimeError(f"Gemini TTS failed for {scene['sceneId']} after 3 attempts: {last_err}") from last_err
+    # Fallback to free Microsoft Edge Neural Bangla TTS (bn-BD-PradeepNeural / bn-BD-NabanitaNeural)
+    print(f"[TTS-FALLBACK] Gemini TTS failed ({last_err}); falling back to Edge Neural bn-BD TTS for {scene['sceneId']}")
+    full_bn = " ".join(b["textBn"] for b in scene["beats"])
+    lead_sp = speakers_in_scene[0] if speakers_in_scene else "rafi"
+    edge_voice = "bn-BD-NabanitaNeural" if lead_sp == "amma" else "bn-BD-PradeepNeural"
+    tmp_mp3 = out_wav.with_suffix(".mp3")
+    subprocess.run(["edge-tts", "--voice", edge_voice, "--text", full_bn, "--write-media", str(tmp_mp3)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-i", str(tmp_mp3), "-ar", "24000", "-ac", "1", str(out_wav)], capture_output=True, check=True)
+    tmp_mp3.unlink(missing_ok=True)
 
 
 def emit_private_review_issue_markdown(
