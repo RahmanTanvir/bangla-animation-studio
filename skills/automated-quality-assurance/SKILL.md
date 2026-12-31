@@ -1,27 +1,29 @@
 ---
 name: automated-quality-assurance
-description: Execute automated technical, linguistic, visual, and policy QA gates before any video reaches human approval.
+description: Execute automated narrative retention, technical A/V, visual, and policy QA gates before any video reaches human approval.
 ---
 
 # Automated Quality Assurance
 
 ## Instructions
-Run `pipelines/qa_validator.py`: verify manifest schema, `ffprobe` streams, loudness (`-14 +/- 1.5 LUFS`), true peak (`<= -1.0 dBTP`), viseme coverage, subtitle sync, black-frame detection (`blackdetect`), and log to `qa_runs`.
+Run both narrative and technical QA gates in order:
+1. **Pre-Production Narrative Gate (`pipelines/story_qa.py`):** Verify sharp non-generic cold hook, >=8 min estimated runtime (`>=480s`), scene-to-scene `transition_hook_bn` on every non-final scene, and `ending_twist_bn` + `next_episode_tease_bn` for serialized parts.
+2. **Post-Render Technical Gate (`pipelines/qa_validator.py`):** Verify manifest JSON Schema, `ffprobe` streams, `-14 +/- 1.5 LUFS` loudness, `<= -1.0 dBTP` true peak, Rhubarb viseme coverage, Bangla Unicode subtitle legibility, and zero thumbnail face overlap.
 
 ## Examples
-- QA detects `-19.2 LUFS` on `ep_0001` -> marks `QA_FAILED` -> triggers `audio_master.py` re-master -> re-runs QA -> `PASSED`.
+- Pre-production rejection: 60-second script with small-talk hook and no twist -> `story_qa.py` blocks production before spending TTS or render compute.
 
 ## Best Practices
-- Auto-remediate deterministic failures (loudness, missing faststart) once before escalating to human review.
+- Fail fast at script stage before generating audio/video; visually inspect a rendered frame + thumbnail PNG before approval handoff.
 
 ## Common Mistakes
-- Shipping a video with silent audio channels, desynced subtitles, or broken Bangla glyphs.
+- Skipping script retention checks and only validating FFmpeg/LUFS after rendering.
 
 ## Quality Benchmarks
-- Zero QA-failed videos reaching `AWAITING_APPROVAL`; every QA run logged with exact `video_sha256`.
+- 100% of episodes pass `story_qa.py` AND `qa_validator.py` before reaching `AWAITING_APPROVAL`.
 
 ## Test Cases
-- 1. Inject a clipped audio fixture and verify QA blocks it. 2. Verify valid mastered fixture passes.
+- `pytest tests/test_story_qa.py tests/test_skills_and_pipelines_phase5.py`.
 
 ## Fallback Strategies
-- If automated visual inspection detects rendering artifacts, render diagnostic contact sheet frames and pause for inspection.
+- Auto-remediate loudness/vignette defects once; escalate narrative or creative failures for rewrite before rendering.

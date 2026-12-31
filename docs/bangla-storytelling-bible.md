@@ -1,30 +1,35 @@
-# Bangla Storytelling Bible & Channel Strategy
+# Bangla Storytelling Bible & Channel Strategy (v2 — Retention & Twist Upgrade)
 
 ## 1. Original Studio Positioning
-- **Genre:** Realistic Bangladeshi family, social-emotional, and nostalgic animated drama (`bn-BD`).
-- **Audience:** Adults and families (18–55+) in Bangladesh and the global Bangladeshi diaspora (Middle East, UK, Europe, North America).
-- **IP & Anti-Copying Rule:** Never reuse plots, character names, titles, thumbnails, voices, or dialogue from `@BulbulIslam-BM`, `Wahid Creation`, `Ghorer Alap`, or any other channel. Every episode must pass an originality check against our episode ledger and competitor title archive.
+- **Genre:** Realistic Bangladeshi family, social-emotional, and suspenseful social-realism animated drama (`bn-BD`).
+- **Audience:** Adults and families (18–55+) in Bangladesh and the global Bangladeshi diaspora.
+- **IP & Anti-Copying Rule:** Never reuse plots, character names, titles, thumbnails, voices, or dialogue from `@BulbulIslam-BM` or any other channel. Study *structural mechanics* (hooks, pacing, emotional turns, cliffhangers), never copy content.
 
-## 2. Story Structure & Retention Architecture
-### Daily Episode Format (4–6 minutes, 1080p @ 24fps)
-1. **Cold Hook (0:00–0:15):** Drop straight into an emotional conflict or unforgettable spoken line—never start with a channel intro or slow exposition.
-2. **Domestic Setup (0:15–1:15):** Establish the household, stakes, and quiet human detail (e.g., an unpaid ledger, a cracked teacup, a monsoon evening on the veranda).
-3. **Escalation & Turning Point (1:15–3:30):** Build realistic interpersonal tension through subtext and natural Bangla dialogue rather than melodramatic shouting.
-4. **Emotional Payoff (3:30–4:45):** Land an earned realization, quiet sacrifice, or twist grounded in real Bangladeshi life.
-5. **Reflective Outro & Comment CTA (4:45–5:15):** One sincere question inviting viewers to share a real family memory in the comments.
+## 2. Episode Length Standards (Benchmarked to Niche)
+- **Standard Daily Serialized Episode (`পর্ব ১`, `পর্ব ২`, `পর্ব ৩`):** **8–12 minutes** (~1,050–1,550 Bangla words at ~125–130 WPM including emotional pauses).
+- **Weekly Compiled Full Story (`পর্ব ১-৩ একসাথে` / `পুরা গল্প`):** **18–30 minutes** (3 connected episodes stitched with seamless bridges, maximizing watch time and mid-roll ad revenue).
+- **Rendering Strategy for 8–12 Min Episodes on Free Cloud CPU:** Split each episode into 8–12 scene chunks rendered in parallel matrix jobs on GitHub Actions (4 vCPU runners), keeping total wall-clock render time under **12–15 minutes per episode**.
 
-### Weekly Compilation Format (~15 minutes)
-Bundle 3 connected daily episodes (`পর্ব ১-৩` → `পুরা গল্প`) with seamless transitions for high average view duration (AVD) and mid-roll eligibility.
+## 3. Mandatory Cold Hook Rules (First 10–15 Seconds)
+**BANNED:** Small talk (*"বৃষ্টিতে ভিজা আসলি কেন?"*, *"চা খাও"*), slow weather exposition, or generic channel intros.
+Every episode MUST open at **0:00** with one of four high-tension hook patterns:
+1. **Gut-Punch Spoken Accusation / Dialogue:** Drop mid-confrontation (*"বাপের মরা মুখ দেখতে আইছিস, নাকি জমির দলিল খুঁজতে?"*).
+2. **Raw First-Person Confession / Guilt:** An uncomfortable truth the narrator hid for years (*"পনেরো বছর আমি আব্বারে লোভী ভাবছি—অথচ যেদিন উনার ট্রাংক খুললাম, নিজের চোখে বিশ্বাস হয় নাই।"*).
+3. **Social Humiliation / Status Reversal:** A sharp, relatable insult in front of family or village elders that demands justice.
+4. **Shocking Contradiction:** Two facts that cannot both be true (*"আব্বা মারা যাওয়ার আগের রাতেও দোকানে ৩০০ টাকা বাকি ছিল—তাহলে উনার বালিশের নিচে ১২ লাখ টাকার চেক আসলো কোত্থেকে?"*).
 
-## 3. Natural Colloquial Bangladeshi Bangla (`bn-BD`) Standards
-- **Prefer lived speech over textbook Bangla:**
-  - Use `আব্বা / আম্মা`, `বইন`, `পোলা`, `কইলাম`, `দেইখা`, `হইলো`, `জিগাইলো`, `আসলাম`, `খাইছো` where appropriate to rural or warm family characters; use natural educated Dhaka colloquial Bangla for urban professionals.
-  - Keep dialogue lines short (6–14 words per beat) so TTS phrasing breathes naturally and lip-sync stays crisp.
-- **TTS Pronunciation & Punctuation Rules:**
-  - Use `।` (dari) for full stops and `,` for micro-pauses; avoid long run-on sentences without punctuation.
-  - Maintain a `config/bn_pronunciation_dict.json` mapping tricky English loanwords (e.g., `ICU` → `আই সি ইউ`, `BCS` → `বি সি এস`, `WhatsApp` → `হোয়াটসঅ্যাপ`) and dialectal contractions into phonetic Bangla spelling for TTS while keeping clean Bangla spelling in subtitles.
+## 4. Connected Story Arc & Mandatory Scene Transition Hooks
+No scene may feel like a standalone vignette. Every scene (Scenes 1 through N-1) MUST end with a **transition hook (`transition_hook_bn`)**—an open loop, unanswered question, sudden interruption, or revealed clue that pulls the viewer directly into the next scene:
+- *Bad transition:* Scene ends with character finishing tea -> fade to black -> next scene in bedroom.
+- *Good transition:* Amma freezes mid-sentence when she hears a metallic click from the bedroom -> *"কিন্তু ঘরের ভিতর থেইকা ওই শব্দটা কার ছিল? বাড়িতে তো আমরা দুইজন ছাড়া কেউ নাই!"* -> hard cut to bedroom door.
 
-## 4. Visual & Cinematography Standards (Anti-Slideshow Rule)
-- **No static slideshows:** Every shot must have active motion (parallax background drift, slow camera push/pull, character breathing, blinking every 3–5 seconds, head nods/turns, hand gestures, and Rhubarb viseme lip-sync).
-- **Shot variety:** Alternate establishing wide shots, medium two-shots, over-the-shoulder dialogue shots, and emotional close-ups; never hold a static camera angle longer than 7 seconds without a cut, reaction shot, or lighting/camera shift.
-- **Authentic Bangladeshi Visual Palette:** Warm golden-hour veranda light, monsoon slate-blue rain with window droplets, warm tungsten interior lamps, tin roofs, brick courtyards, wooden almirahs, steel tiffin carriers, and clay tea cups.
+## 5. Mandatory Ending Twist & Subscribe Cliffhanger (Final 25–35 Seconds)
+Never wrap up a serialized episode neatly with a predictable moral speech. Every `পর্ব ১` or `পর্ব ২` MUST end with:
+1. **The False Resolution (85% mark):** The protagonist thinks they finally understand the truth.
+2. **The Unexpected Twist (93% mark):** A sudden second clue, hidden name on the back of a page, unexpected phone call, or quiet confession from a witness flips the entire story upside down.
+3. **The Unresolved Cliffhanger + Subscribe Push (Final 15s):** Cut immediately at peak curiosity (*"খামের পিছনে যে নামটা লেখা ছিল, সেইটা আমার না... ওই লোকটা কে, আর আব্বার সাথে তার কী সম্পর্ক? জানতে চোখ রাখুন আগামীকালের ২য় পর্বে—সাবস্ক্রাইব করে বেল বাটন চেপে রাখুন!"*).
+
+## 6. Natural Colloquial Bangladeshi Bangla (`bn-BD`) Standards
+- Use authentic lived Bangladeshi speech (`আব্বা/আম্মা`, `কইলাম`, `দেইখা`, `হইলো`, `জিগাইলো`, `পোলা`, `বইন`, `ট্যাকা/টাকা`) matching character background.
+- Keep dialogue lines crisp (6–16 words per beat) for natural TTS pacing and accurate Rhubarb lip-sync.
+- Use `config/bn_pronunciation_dict.json` for loanword pronunciation overrides without altering clean Bangla subtitle spelling.

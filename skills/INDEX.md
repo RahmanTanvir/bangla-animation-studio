@@ -7,7 +7,7 @@ Total verified skills: **25**
 | 1 | `animation-2d-25d-3d` | Compose layered 2.5D animated scenes in Remotion (React/TypeScript) with optional hybrid Veo/Flow establishing clips. | `skills/animation-2d-25d-3d/SKILL.md` |
 | 2 | `approval-publishing` | Enforce mandatory human approval locked to exact SHA-256 hashes before uploading to YouTube. | `skills/approval-publishing/SKILL.md` |
 | 3 | `audience-content-strategy` | Define series arcs, weekly 3-part compilation strategy, and Bangladeshi + diaspora audience targeting. | `skills/audience-content-strategy/SKILL.md` |
-| 4 | `automated-quality-assurance` | Execute automated technical, linguistic, visual, and policy QA gates before any video reaches human approval. | `skills/automated-quality-assurance/SKILL.md` |
+| 4 | `automated-quality-assurance` | Execute automated narrative retention, technical A/V, visual, and policy QA gates before any video reaches human approval. | `skills/automated-quality-assurance/SKILL.md` |
 | 5 | `bangla-voice-direction` | Generate expressive, natural Bangladeshi Bangla (`bn-BD`) character voiceovers with distinct voices and pacing. | `skills/bangla-voice-direction/SKILL.md` |
 | 6 | `channel-analytics` | Ingest YouTube Analytics & Data API metrics at 24h, 72h, 7d, and 28d intervals into `db/studio.db`. | `skills/channel-analytics/SKILL.md` |
 | 7 | `character-design-consistency` | Design and maintain reusable layered 2D/2.5D character rigs with consistent proportions, palettes, and expressions. | `skills/character-design-consistency/SKILL.md` |
@@ -16,7 +16,7 @@ Total verified skills: **25**
 | 10 | `copyright-policy-compliance` | Enforce 100% original IP, verified asset licensing, and YouTube 2025–2026 inauthentic/synthetic-content compliance. | `skills/copyright-policy-compliance/SKILL.md` |
 | 11 | `environment-background-design` | Create authentic painterly Bangladeshi environments split into foreground, midground, and sky layers for 2.5D parallax. | `skills/environment-background-design/SKILL.md` |
 | 12 | `lip-sync-speech-alignment` | Extract frame-accurate mouth visemes from Bangla speech audio using Rhubarb Lip Sync phonetic recognition. | `skills/lip-sync-speech-alignment/SKILL.md` |
-| 13 | `original-bangla-storytelling` | Craft emotionally resonant, 100% original Bangladeshi family and social-realism stories in authentic cultural settings. | `skills/original-bangla-storytelling/SKILL.md` |
+| 13 | `original-bangla-storytelling` | Craft emotionally resonant, 100% original Bangladeshi family and social-realism stories with gut-punch hooks, connected transition loops, 8-12 min runtime, and subscribe-forcing cliffhanger twists. | `skills/original-bangla-storytelling/SKILL.md` |
 | 14 | `procedural-character-movement` | Drive natural idle breathing, blinking, head nods, eye-darts, and expressive hand gestures procedurally from audio energy. | `skills/procedural-character-movement/SKILL.md` |
 | 15 | `rendering-encoding` | Render and encode YouTube-ready 1080p MP4 masters reliably on CPU cloud runners within memory and time budgets. | `skills/rendering-encoding/SKILL.md` |
 | 16 | `resource-cost-optimization` | Enforce strict $0 incremental spend, track all free-tier quotas, and optimize asset reuse without visual repetition. | `skills/resource-cost-optimization/SKILL.md` |

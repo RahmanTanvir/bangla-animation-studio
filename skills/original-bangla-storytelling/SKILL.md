@@ -1,27 +1,36 @@
 ---
 name: original-bangla-storytelling
-description: Craft emotionally resonant, 100% original Bangladeshi family and social-realism stories in authentic cultural settings.
+description: Craft emotionally resonant, 100% original Bangladeshi family and social-realism stories with gut-punch hooks, connected transition loops, 8-12 min runtime, and subscribe-forcing cliffhanger twists.
 ---
 
 # Original Bangla Storytelling
 
 ## Instructions
-Follow `docs/bangla-storytelling-bible.md`: 15s cold hook, grounded domestic setup, subtext-rich escalation, earned emotional payoff, and resonant closing reflection.
+Follow `docs/bangla-storytelling-bible.md` (v2):
+1. **0-Second Cold Hook (10-15s):** Open immediately with a shocking contradiction, raw guilt confession, or painful spoken accusation—never small talk or greetings.
+2. **8-12 Min Connected Arc (1,050-1,550 words):** Structure 8-10 tightly chained scenes where every scene (1 to N-1) ends on an explicit `transition_hook_bn` (open loop, interruption, or hidden clue) pulling the viewer into the next scene.
+3. **Unexpected Ending Twist & Subscribe Cliffhanger:** At the 85% mark, offer a false emotional resolution; at the 93% mark, flip the audience's core assumption with an unexpected twist and cut at peak curiosity into a `পর্ব ২` subscribe hook.
 
 ## Examples
-- Hook: 'আব্বার পুরনো ট্রাংকটা খোলার পর বুঝলাম, উনি বিশ বছর ধরে আমাদের কাছে কী লুকিয়ে রেখেছিলেন।' (Original premise, zero competitor overlap).
+- Cold Hook: `"আব্বা মারা যাওয়ার আগের রাতেও মুদি দোকানে তিনশো টাকা বাকি ছিল—তাহলে উনার পুরনো ট্রাংকে বারো লাখ টাকার জমির দলিল আসলো কোত্থেকে?"`
+- Scene Transition Hook: `"কিন্তু খামের পিছনে যে আরেকটা নাম লেখা ছিল, সেটা দেখেই রাফির হাত কাঁপতে লাগলো।"`
+- Ending Twist: `"দলিলের নিচে সাক্ষী হিসেবে যার সই ছিল, সে কোনো বাইরের লোক না—সে ছিল রাফির আপন বড় চাচা, যিনি দশ বছর আগে বলেছিলেন আব্বার নাকি কোনো জমিই ছিল না।"`
 
 ## Best Practices
-- Anchor emotion in tangible Bangladeshi objects (tin veranda, clay teacup, worn panjabi, handwritten notebook, rain on tin roof).
+- Anchor every twist in a tangible Bangladeshi detail planted earlier in the episode (Chekhov's gun: a torn ledger page, a missing red ribbon, a 500-taka envelope).
+- Run `pipelines/story_qa.py:lint_story_script()` before any voice generation or rendering.
 
 ## Common Mistakes
-- Generic melodrama, cliché villains, moralizing lectures, or translated English idioms.
+- Opening with polite small talk (`"চা-টা খা"`, `"বৃষ্টিতে ভিজা আসলি কেন?"`).
+- Producing 1-minute summaries instead of 8-12 minute immersive narratives.
+- Wrapping up serialized `পর্ব ১` neatly with zero cliffhanger reason to subscribe.
 
 ## Quality Benchmarks
-- Zero plagiarism against episode ledger; clear emotional turn by 65% mark; natural Bangladeshi cultural specificity.
+- `lint_story_script()` passes 100% (`min_duration_sec=480`, `require_cliffhanger=True`).
+- Every non-final scene has a verified `transition_hook_bn` (>=5 words).
 
 ## Test Cases
-- 1. Validate story outline JSON has hook <=15s and distinct act beats. 2. Run n-gram similarity check against archive.
+- Run `pytest tests/test_story_qa.py` verifying weak/short/disconnected scripts fail and full connected scripts pass.
 
 ## Fallback Strategies
-- If a draft feels flat in QA review, run a second Gemini Pro rewrite pass focused solely on subtext and sensory detail.
+- If a story draft fails `story_qa.py`, automatically trigger a targeted rewrite pass injecting a sharper contradiction hook, bridging transitions, and a final-act twist before proceeding.
