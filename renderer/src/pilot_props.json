@@ -1,0 +1,1781 @@
+{
+  "episodeTitleBn": "শেষ বিকেলের চিঠি | পাইলট পর্ব",
+  "totalDurationInFrames": 1491,
+  "scenes": [
+    {
+      "sceneId": "sc_01",
+      "durationInFrames": 334,
+      "backgroundImage": "env_veranda_monsoon.jpg",
+      "audioFile": "pilot_sc_01_master.wav",
+      "cameraMove": "slow_zoom_in",
+      "showAmma": true,
+      "showRafi": true,
+      "ammaPosition": "left",
+      "rafiPosition": "right",
+      "activeSpeaker": "both",
+      "lightingMood": "monsoon_day",
+      "mouthCues": [
+        {
+          "start": 0.25,
+          "end": 0.28,
+          "value": "X"
+        },
+        {
+          "start": 0.28,
+          "end": 0.32,
+          "value": "C"
+        },
+        {
+          "start": 0.32,
+          "end": 0.4,
+          "value": "A"
+        },
+        {
+          "start": 0.4,
+          "end": 0.85,
+          "value": "C"
+        },
+        {
+          "start": 0.85,
+          "end": 1.34,
+          "value": "X"
+        },
+        {
+          "start": 1.34,
+          "end": 1.42,
+          "value": "A"
+        },
+        {
+          "start": 1.42,
+          "end": 1.82,
+          "value": "B"
+        },
+        {
+          "start": 1.82,
+          "end": 1.9,
+          "value": "A"
+        },
+        {
+          "start": 1.9,
+          "end": 2.19,
+          "value": "B"
+        },
+        {
+          "start": 2.19,
+          "end": 2.33,
+          "value": "C"
+        },
+        {
+          "start": 2.33,
+          "end": 2.47,
+          "value": "B"
+        },
+        {
+          "start": 2.47,
+          "end": 2.68,
+          "value": "C"
+        },
+        {
+          "start": 2.68,
+          "end": 2.76,
+          "value": "A"
+        },
+        {
+          "start": 2.76,
+          "end": 3.03,
+          "value": "B"
+        },
+        {
+          "start": 3.03,
+          "end": 3.7,
+          "value": "X"
+        },
+        {
+          "start": 3.7,
+          "end": 3.77,
+          "value": "B"
+        },
+        {
+          "start": 3.77,
+          "end": 3.91,
+          "value": "D"
+        },
+        {
+          "start": 3.91,
+          "end": 4.12,
+          "value": "B"
+        },
+        {
+          "start": 4.12,
+          "end": 4.33,
+          "value": "C"
+        },
+        {
+          "start": 4.33,
+          "end": 4.47,
+          "value": "D"
+        },
+        {
+          "start": 4.47,
+          "end": 4.82,
+          "value": "B"
+        },
+        {
+          "start": 4.82,
+          "end": 4.89,
+          "value": "C"
+        },
+        {
+          "start": 4.89,
+          "end": 4.97,
+          "value": "A"
+        },
+        {
+          "start": 4.97,
+          "end": 5.07,
+          "value": "C"
+        },
+        {
+          "start": 5.07,
+          "end": 5.35,
+          "value": "D"
+        },
+        {
+          "start": 5.35,
+          "end": 5.49,
+          "value": "B"
+        },
+        {
+          "start": 5.49,
+          "end": 5.75,
+          "value": "X"
+        },
+        {
+          "start": 5.75,
+          "end": 5.79,
+          "value": "B"
+        },
+        {
+          "start": 5.79,
+          "end": 5.97,
+          "value": "D"
+        },
+        {
+          "start": 5.97,
+          "end": 6.11,
+          "value": "C"
+        },
+        {
+          "start": 6.11,
+          "end": 6.18,
+          "value": "F"
+        },
+        {
+          "start": 6.18,
+          "end": 6.25,
+          "value": "H"
+        },
+        {
+          "start": 6.25,
+          "end": 6.6,
+          "value": "C"
+        },
+        {
+          "start": 6.6,
+          "end": 6.95,
+          "value": "B"
+        },
+        {
+          "start": 6.95,
+          "end": 7.56,
+          "value": "X"
+        },
+        {
+          "start": 7.56,
+          "end": 7.62,
+          "value": "B"
+        },
+        {
+          "start": 7.62,
+          "end": 7.68,
+          "value": "E"
+        },
+        {
+          "start": 7.68,
+          "end": 7.82,
+          "value": "A"
+        },
+        {
+          "start": 7.82,
+          "end": 7.97,
+          "value": "E"
+        },
+        {
+          "start": 7.97,
+          "end": 8.83,
+          "value": "B"
+        },
+        {
+          "start": 8.83,
+          "end": 8.9,
+          "value": "D"
+        },
+        {
+          "start": 8.9,
+          "end": 8.97,
+          "value": "C"
+        },
+        {
+          "start": 8.97,
+          "end": 9.04,
+          "value": "B"
+        },
+        {
+          "start": 9.04,
+          "end": 9.32,
+          "value": "C"
+        },
+        {
+          "start": 9.32,
+          "end": 9.46,
+          "value": "B"
+        },
+        {
+          "start": 9.46,
+          "end": 9.6,
+          "value": "E"
+        },
+        {
+          "start": 9.6,
+          "end": 9.67,
+          "value": "F"
+        },
+        {
+          "start": 9.67,
+          "end": 9.73,
+          "value": "A"
+        },
+        {
+          "start": 9.73,
+          "end": 9.79,
+          "value": "B"
+        },
+        {
+          "start": 9.79,
+          "end": 9.87,
+          "value": "A"
+        },
+        {
+          "start": 9.87,
+          "end": 10.1,
+          "value": "B"
+        },
+        {
+          "start": 10.1,
+          "end": 10.18,
+          "value": "A"
+        },
+        {
+          "start": 10.18,
+          "end": 10.64,
+          "value": "B"
+        },
+        {
+          "start": 10.64,
+          "end": 10.79,
+          "value": "A"
+        },
+        {
+          "start": 10.79,
+          "end": 11.15,
+          "value": "B"
+        },
+        {
+          "start": 11.15,
+          "end": 11.2,
+          "value": "E"
+        },
+        {
+          "start": 11.2,
+          "end": 11.28,
+          "value": "A"
+        },
+        {
+          "start": 11.28,
+          "end": 11.65,
+          "value": "F"
+        },
+        {
+          "start": 11.65,
+          "end": 11.79,
+          "value": "B"
+        },
+        {
+          "start": 11.79,
+          "end": 12.07,
+          "value": "F"
+        },
+        {
+          "start": 12.07,
+          "end": 12.15,
+          "value": "A"
+        },
+        {
+          "start": 12.15,
+          "end": 12.28,
+          "value": "C"
+        },
+        {
+          "start": 12.28,
+          "end": 12.42,
+          "value": "B"
+        },
+        {
+          "start": 12.42,
+          "end": 12.63,
+          "value": "E"
+        },
+        {
+          "start": 12.63,
+          "end": 12.77,
+          "value": "F"
+        },
+        {
+          "start": 12.77,
+          "end": 12.84,
+          "value": "B"
+        },
+        {
+          "start": 12.84,
+          "end": 12.98,
+          "value": "C"
+        },
+        {
+          "start": 12.98,
+          "end": 13.33,
+          "value": "B"
+        },
+        {
+          "start": 13.33,
+          "end": 13.38,
+          "value": "X"
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 0.25,
+          "endSec": 6.75,
+          "speakerBn": "আম্মা",
+          "textBn": "বাবা, বৃষ্টিতে ভিজা আসলি কেন? আয়, আগে চা-টা খা, ঠান্ডা হয়ে গেল তো।"
+        },
+        {
+          "startSec": 6.55,
+          "endSec": 13.58,
+          "speakerBn": "রাফি",
+          "textBn": "আম্মা, ঢাকা থেইকা আসতে অনেক দেরি হইলো। আব্বার ঘরের জিনিসগুলো আজকে একটু গুছাইয়া রাখি।"
+        }
+      ],
+      "isOutro": false
+    },
+    {
+      "sceneId": "sc_02",
+      "durationInFrames": 278,
+      "backgroundImage": "env_bedroom_trunk.jpg",
+      "audioFile": "pilot_sc_02_master.wav",
+      "cameraMove": "pan_right",
+      "showAmma": false,
+      "showRafi": true,
+      "ammaPosition": "left",
+      "rafiPosition": "right",
+      "activeSpeaker": "rafi",
+      "lightingMood": "dusk_warm",
+      "mouthCues": [
+        {
+          "start": 0.25,
+          "end": 0.37,
+          "value": "D"
+        },
+        {
+          "start": 0.37,
+          "end": 0.43,
+          "value": "C"
+        },
+        {
+          "start": 0.43,
+          "end": 0.5,
+          "value": "G"
+        },
+        {
+          "start": 0.5,
+          "end": 0.57,
+          "value": "C"
+        },
+        {
+          "start": 0.57,
+          "end": 0.71,
+          "value": "B"
+        },
+        {
+          "start": 0.71,
+          "end": 1.29,
+          "value": "X"
+        },
+        {
+          "start": 1.29,
+          "end": 1.42,
+          "value": "C"
+        },
+        {
+          "start": 1.42,
+          "end": 1.61,
+          "value": "A"
+        },
+        {
+          "start": 1.61,
+          "end": 1.72,
+          "value": "B"
+        },
+        {
+          "start": 1.72,
+          "end": 1.87,
+          "value": "A"
+        },
+        {
+          "start": 1.87,
+          "end": 2.05,
+          "value": "C"
+        },
+        {
+          "start": 2.05,
+          "end": 2.26,
+          "value": "B"
+        },
+        {
+          "start": 2.26,
+          "end": 2.66,
+          "value": "X"
+        },
+        {
+          "start": 2.66,
+          "end": 2.74,
+          "value": "D"
+        },
+        {
+          "start": 2.74,
+          "end": 2.82,
+          "value": "A"
+        },
+        {
+          "start": 2.82,
+          "end": 2.98,
+          "value": "F"
+        },
+        {
+          "start": 2.98,
+          "end": 3.12,
+          "value": "C"
+        },
+        {
+          "start": 3.12,
+          "end": 3.4,
+          "value": "A"
+        },
+        {
+          "start": 3.4,
+          "end": 3.49,
+          "value": "B"
+        },
+        {
+          "start": 3.49,
+          "end": 3.7,
+          "value": "F"
+        },
+        {
+          "start": 3.7,
+          "end": 3.78,
+          "value": "A"
+        },
+        {
+          "start": 3.78,
+          "end": 3.95,
+          "value": "B"
+        },
+        {
+          "start": 3.95,
+          "end": 4.02,
+          "value": "C"
+        },
+        {
+          "start": 4.02,
+          "end": 4.23,
+          "value": "B"
+        },
+        {
+          "start": 4.23,
+          "end": 4.29,
+          "value": "C"
+        },
+        {
+          "start": 4.29,
+          "end": 4.36,
+          "value": "H"
+        },
+        {
+          "start": 4.36,
+          "end": 4.5,
+          "value": "B"
+        },
+        {
+          "start": 4.5,
+          "end": 4.57,
+          "value": "C"
+        },
+        {
+          "start": 4.57,
+          "end": 5.13,
+          "value": "B"
+        },
+        {
+          "start": 5.13,
+          "end": 5.2,
+          "value": "C"
+        },
+        {
+          "start": 5.2,
+          "end": 5.3,
+          "value": "A"
+        },
+        {
+          "start": 5.3,
+          "end": 5.52,
+          "value": "C"
+        },
+        {
+          "start": 5.52,
+          "end": 5.59,
+          "value": "E"
+        },
+        {
+          "start": 5.59,
+          "end": 5.66,
+          "value": "F"
+        },
+        {
+          "start": 5.66,
+          "end": 5.8,
+          "value": "G"
+        },
+        {
+          "start": 5.8,
+          "end": 5.94,
+          "value": "F"
+        },
+        {
+          "start": 5.94,
+          "end": 6.15,
+          "value": "B"
+        },
+        {
+          "start": 6.15,
+          "end": 6.22,
+          "value": "D"
+        },
+        {
+          "start": 6.22,
+          "end": 6.3,
+          "value": "A"
+        },
+        {
+          "start": 6.3,
+          "end": 6.41,
+          "value": "C"
+        },
+        {
+          "start": 6.41,
+          "end": 6.55,
+          "value": "B"
+        },
+        {
+          "start": 6.55,
+          "end": 6.63,
+          "value": "A"
+        },
+        {
+          "start": 6.63,
+          "end": 6.79,
+          "value": "B"
+        },
+        {
+          "start": 6.79,
+          "end": 6.93,
+          "value": "C"
+        },
+        {
+          "start": 6.93,
+          "end": 7.54,
+          "value": "B"
+        },
+        {
+          "start": 7.54,
+          "end": 7.74,
+          "value": "F"
+        },
+        {
+          "start": 7.74,
+          "end": 7.82,
+          "value": "A"
+        },
+        {
+          "start": 7.82,
+          "end": 7.89,
+          "value": "B"
+        },
+        {
+          "start": 7.89,
+          "end": 7.96,
+          "value": "F"
+        },
+        {
+          "start": 7.96,
+          "end": 8.03,
+          "value": "B"
+        },
+        {
+          "start": 8.03,
+          "end": 8.1,
+          "value": "F"
+        },
+        {
+          "start": 8.1,
+          "end": 8.25,
+          "value": "D"
+        },
+        {
+          "start": 8.25,
+          "end": 8.32,
+          "value": "C"
+        },
+        {
+          "start": 8.32,
+          "end": 8.38,
+          "value": "A"
+        },
+        {
+          "start": 8.38,
+          "end": 8.45,
+          "value": "B"
+        },
+        {
+          "start": 8.45,
+          "end": 8.51,
+          "value": "A"
+        },
+        {
+          "start": 8.51,
+          "end": 8.59,
+          "value": "D"
+        },
+        {
+          "start": 8.59,
+          "end": 8.69,
+          "value": "A"
+        },
+        {
+          "start": 8.69,
+          "end": 9.12,
+          "value": "B"
+        },
+        {
+          "start": 9.12,
+          "end": 9.33,
+          "value": "C"
+        },
+        {
+          "start": 9.33,
+          "end": 9.4,
+          "value": "B"
+        },
+        {
+          "start": 9.4,
+          "end": 9.96,
+          "value": "X"
+        },
+        {
+          "start": 9.96,
+          "end": 10.25,
+          "value": "B"
+        },
+        {
+          "start": 10.25,
+          "end": 10.33,
+          "value": "A"
+        },
+        {
+          "start": 10.33,
+          "end": 10.57,
+          "value": "F"
+        },
+        {
+          "start": 10.57,
+          "end": 11.06,
+          "value": "B"
+        },
+        {
+          "start": 11.06,
+          "end": 11.07,
+          "value": "X"
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 0.25,
+          "endSec": 6.4,
+          "speakerBn": "রাফি",
+          "textBn": "আম্মা, আব্বার এই পুরনো টিনের ট্রাংকটার নিচে একটা হলুদ খাম পাইলাম।"
+        },
+        {
+          "startSec": 6.2,
+          "endSec": 11.27,
+          "speakerBn": "রাফি",
+          "textBn": "খামের উপরে তো আমার নাম লেখা! এইটার ভিতরে কী?"
+        }
+      ],
+      "isOutro": false
+    },
+    {
+      "sceneId": "sc_03",
+      "durationInFrames": 482,
+      "backgroundImage": "scene_reveal_still.jpg",
+      "audioFile": "pilot_sc_03_master.wav",
+      "cameraMove": "close_up_zoom",
+      "showAmma": false,
+      "showRafi": false,
+      "ammaPosition": "left",
+      "rafiPosition": "right",
+      "activeSpeaker": "amma",
+      "lightingMood": "lantern_night",
+      "mouthCues": [
+        {
+          "start": 0.25,
+          "end": 0.92,
+          "value": "X"
+        },
+        {
+          "start": 0.92,
+          "end": 1.65,
+          "value": "B"
+        },
+        {
+          "start": 1.65,
+          "end": 2.1,
+          "value": "X"
+        },
+        {
+          "start": 2.1,
+          "end": 2.15,
+          "value": "B"
+        },
+        {
+          "start": 2.15,
+          "end": 2.27,
+          "value": "E"
+        },
+        {
+          "start": 2.27,
+          "end": 2.34,
+          "value": "F"
+        },
+        {
+          "start": 2.34,
+          "end": 2.41,
+          "value": "C"
+        },
+        {
+          "start": 2.41,
+          "end": 2.61,
+          "value": "A"
+        },
+        {
+          "start": 2.61,
+          "end": 2.81,
+          "value": "D"
+        },
+        {
+          "start": 2.81,
+          "end": 2.95,
+          "value": "B"
+        },
+        {
+          "start": 2.95,
+          "end": 3.3,
+          "value": "X"
+        },
+        {
+          "start": 3.3,
+          "end": 3.35,
+          "value": "B"
+        },
+        {
+          "start": 3.35,
+          "end": 3.4,
+          "value": "E"
+        },
+        {
+          "start": 3.4,
+          "end": 3.48,
+          "value": "A"
+        },
+        {
+          "start": 3.48,
+          "end": 3.6,
+          "value": "F"
+        },
+        {
+          "start": 3.6,
+          "end": 3.67,
+          "value": "E"
+        },
+        {
+          "start": 3.67,
+          "end": 3.75,
+          "value": "A"
+        },
+        {
+          "start": 3.75,
+          "end": 3.87,
+          "value": "E"
+        },
+        {
+          "start": 3.87,
+          "end": 4.01,
+          "value": "B"
+        },
+        {
+          "start": 4.01,
+          "end": 4.29,
+          "value": "F"
+        },
+        {
+          "start": 4.29,
+          "end": 4.5,
+          "value": "B"
+        },
+        {
+          "start": 4.5,
+          "end": 4.57,
+          "value": "F"
+        },
+        {
+          "start": 4.57,
+          "end": 4.71,
+          "value": "B"
+        },
+        {
+          "start": 4.71,
+          "end": 4.78,
+          "value": "C"
+        },
+        {
+          "start": 4.78,
+          "end": 4.85,
+          "value": "E"
+        },
+        {
+          "start": 4.85,
+          "end": 4.99,
+          "value": "B"
+        },
+        {
+          "start": 4.99,
+          "end": 5.89,
+          "value": "X"
+        },
+        {
+          "start": 5.89,
+          "end": 6.08,
+          "value": "B"
+        },
+        {
+          "start": 6.08,
+          "end": 6.29,
+          "value": "D"
+        },
+        {
+          "start": 6.29,
+          "end": 6.5,
+          "value": "C"
+        },
+        {
+          "start": 6.5,
+          "end": 6.71,
+          "value": "B"
+        },
+        {
+          "start": 6.71,
+          "end": 6.99,
+          "value": "C"
+        },
+        {
+          "start": 6.99,
+          "end": 7.06,
+          "value": "B"
+        },
+        {
+          "start": 7.06,
+          "end": 7.43,
+          "value": "C"
+        },
+        {
+          "start": 7.43,
+          "end": 7.64,
+          "value": "B"
+        },
+        {
+          "start": 7.64,
+          "end": 7.78,
+          "value": "C"
+        },
+        {
+          "start": 7.78,
+          "end": 7.99,
+          "value": "F"
+        },
+        {
+          "start": 7.99,
+          "end": 8.14,
+          "value": "A"
+        },
+        {
+          "start": 8.14,
+          "end": 8.18,
+          "value": "B"
+        },
+        {
+          "start": 8.18,
+          "end": 8.36,
+          "value": "C"
+        },
+        {
+          "start": 8.36,
+          "end": 8.89,
+          "value": "B"
+        },
+        {
+          "start": 8.89,
+          "end": 8.96,
+          "value": "G"
+        },
+        {
+          "start": 8.96,
+          "end": 9.19,
+          "value": "X"
+        },
+        {
+          "start": 9.19,
+          "end": 9.25,
+          "value": "B"
+        },
+        {
+          "start": 9.25,
+          "end": 9.59,
+          "value": "C"
+        },
+        {
+          "start": 9.59,
+          "end": 9.94,
+          "value": "B"
+        },
+        {
+          "start": 9.94,
+          "end": 10.01,
+          "value": "C"
+        },
+        {
+          "start": 10.01,
+          "end": 10.29,
+          "value": "D"
+        },
+        {
+          "start": 10.29,
+          "end": 10.43,
+          "value": "F"
+        },
+        {
+          "start": 10.43,
+          "end": 10.71,
+          "value": "B"
+        },
+        {
+          "start": 10.71,
+          "end": 10.99,
+          "value": "F"
+        },
+        {
+          "start": 10.99,
+          "end": 11.13,
+          "value": "B"
+        },
+        {
+          "start": 11.13,
+          "end": 11.34,
+          "value": "E"
+        },
+        {
+          "start": 11.34,
+          "end": 11.41,
+          "value": "F"
+        },
+        {
+          "start": 11.41,
+          "end": 11.62,
+          "value": "B"
+        },
+        {
+          "start": 11.62,
+          "end": 11.76,
+          "value": "E"
+        },
+        {
+          "start": 11.76,
+          "end": 12.11,
+          "value": "B"
+        },
+        {
+          "start": 12.11,
+          "end": 12.19,
+          "value": "A"
+        },
+        {
+          "start": 12.19,
+          "end": 12.3,
+          "value": "C"
+        },
+        {
+          "start": 12.3,
+          "end": 12.43,
+          "value": "A"
+        },
+        {
+          "start": 12.43,
+          "end": 12.67,
+          "value": "B"
+        },
+        {
+          "start": 12.67,
+          "end": 13.95,
+          "value": "X"
+        },
+        {
+          "start": 13.95,
+          "end": 14.15,
+          "value": "E"
+        },
+        {
+          "start": 14.15,
+          "end": 14.29,
+          "value": "B"
+        },
+        {
+          "start": 14.29,
+          "end": 14.5,
+          "value": "F"
+        },
+        {
+          "start": 14.5,
+          "end": 14.92,
+          "value": "B"
+        },
+        {
+          "start": 14.92,
+          "end": 15.05,
+          "value": "X"
+        },
+        {
+          "start": 15.05,
+          "end": 15.1,
+          "value": "B"
+        },
+        {
+          "start": 15.1,
+          "end": 15.18,
+          "value": "D"
+        },
+        {
+          "start": 15.18,
+          "end": 15.22,
+          "value": "C"
+        },
+        {
+          "start": 15.22,
+          "end": 15.27,
+          "value": "A"
+        },
+        {
+          "start": 15.27,
+          "end": 15.35,
+          "value": "C"
+        },
+        {
+          "start": 15.35,
+          "end": 15.43,
+          "value": "A"
+        },
+        {
+          "start": 15.43,
+          "end": 15.51,
+          "value": "F"
+        },
+        {
+          "start": 15.51,
+          "end": 15.58,
+          "value": "B"
+        },
+        {
+          "start": 15.58,
+          "end": 15.72,
+          "value": "C"
+        },
+        {
+          "start": 15.72,
+          "end": 15.93,
+          "value": "B"
+        },
+        {
+          "start": 15.93,
+          "end": 16.07,
+          "value": "D"
+        },
+        {
+          "start": 16.07,
+          "end": 16.14,
+          "value": "C"
+        },
+        {
+          "start": 16.14,
+          "end": 16.26,
+          "value": "A"
+        },
+        {
+          "start": 16.26,
+          "end": 16.4,
+          "value": "F"
+        },
+        {
+          "start": 16.4,
+          "end": 16.48,
+          "value": "A"
+        },
+        {
+          "start": 16.48,
+          "end": 16.58,
+          "value": "E"
+        },
+        {
+          "start": 16.58,
+          "end": 16.65,
+          "value": "B"
+        },
+        {
+          "start": 16.65,
+          "end": 16.79,
+          "value": "C"
+        },
+        {
+          "start": 16.79,
+          "end": 17.49,
+          "value": "B"
+        },
+        {
+          "start": 17.49,
+          "end": 17.93,
+          "value": "X"
+        },
+        {
+          "start": 17.93,
+          "end": 18.08,
+          "value": "B"
+        },
+        {
+          "start": 18.08,
+          "end": 18.16,
+          "value": "A"
+        },
+        {
+          "start": 18.16,
+          "end": 18.75,
+          "value": "C"
+        },
+        {
+          "start": 18.75,
+          "end": 18.96,
+          "value": "B"
+        },
+        {
+          "start": 18.96,
+          "end": 19.03,
+          "value": "H"
+        },
+        {
+          "start": 19.03,
+          "end": 19.1,
+          "value": "C"
+        },
+        {
+          "start": 19.1,
+          "end": 19.18,
+          "value": "A"
+        },
+        {
+          "start": 19.18,
+          "end": 19.27,
+          "value": "F"
+        },
+        {
+          "start": 19.27,
+          "end": 19.31,
+          "value": "E"
+        },
+        {
+          "start": 19.31,
+          "end": 19.52,
+          "value": "H"
+        },
+        {
+          "start": 19.52,
+          "end": 19.56,
+          "value": "X"
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 0.25,
+          "endSec": 10.88,
+          "speakerBn": "আম্মা",
+          "textBn": "তোর আব্বা পনেরো বছর ধইরা, তুই ঢাকা থেইকা যে টাকা পাঠাইতি, এক টাকাও নিজের জন্যে খরচ করে নাই বাবা।"
+        },
+        {
+          "startSec": 10.68,
+          "endSec": 19.76,
+          "speakerBn": "আম্মা",
+          "textBn": "কইতো, আমার পোলার খারাপ সময় আসলে এই টাকা কাজে লাগবো।"
+        }
+      ],
+      "isOutro": false
+    },
+    {
+      "sceneId": "sc_04",
+      "durationInFrames": 397,
+      "backgroundImage": "env_veranda_monsoon.jpg",
+      "audioFile": "pilot_sc_04_master.wav",
+      "cameraMove": "slow_zoom_out",
+      "showAmma": true,
+      "showRafi": false,
+      "ammaPosition": "left",
+      "rafiPosition": "right",
+      "activeSpeaker": "narrator",
+      "lightingMood": "lantern_night",
+      "mouthCues": [
+        {
+          "start": 0.25,
+          "end": 0.3,
+          "value": "B"
+        },
+        {
+          "start": 0.3,
+          "end": 0.41,
+          "value": "C"
+        },
+        {
+          "start": 0.41,
+          "end": 0.55,
+          "value": "G"
+        },
+        {
+          "start": 0.55,
+          "end": 0.83,
+          "value": "B"
+        },
+        {
+          "start": 0.83,
+          "end": 1.3,
+          "value": "X"
+        },
+        {
+          "start": 1.3,
+          "end": 1.38,
+          "value": "B"
+        },
+        {
+          "start": 1.38,
+          "end": 1.47,
+          "value": "A"
+        },
+        {
+          "start": 1.47,
+          "end": 1.55,
+          "value": "C"
+        },
+        {
+          "start": 1.55,
+          "end": 1.66,
+          "value": "A"
+        },
+        {
+          "start": 1.66,
+          "end": 1.72,
+          "value": "B"
+        },
+        {
+          "start": 1.72,
+          "end": 1.85,
+          "value": "C"
+        },
+        {
+          "start": 1.85,
+          "end": 1.92,
+          "value": "H"
+        },
+        {
+          "start": 1.92,
+          "end": 2.0,
+          "value": "E"
+        },
+        {
+          "start": 2.0,
+          "end": 2.27,
+          "value": "F"
+        },
+        {
+          "start": 2.27,
+          "end": 2.41,
+          "value": "C"
+        },
+        {
+          "start": 2.41,
+          "end": 2.55,
+          "value": "B"
+        },
+        {
+          "start": 2.55,
+          "end": 2.71,
+          "value": "A"
+        },
+        {
+          "start": 2.71,
+          "end": 2.76,
+          "value": "C"
+        },
+        {
+          "start": 2.76,
+          "end": 2.95,
+          "value": "B"
+        },
+        {
+          "start": 2.95,
+          "end": 3.16,
+          "value": "E"
+        },
+        {
+          "start": 3.16,
+          "end": 3.24,
+          "value": "C"
+        },
+        {
+          "start": 3.24,
+          "end": 3.28,
+          "value": "A"
+        },
+        {
+          "start": 3.28,
+          "end": 3.36,
+          "value": "B"
+        },
+        {
+          "start": 3.36,
+          "end": 3.45,
+          "value": "A"
+        },
+        {
+          "start": 3.45,
+          "end": 3.53,
+          "value": "B"
+        },
+        {
+          "start": 3.53,
+          "end": 3.6,
+          "value": "A"
+        },
+        {
+          "start": 3.6,
+          "end": 3.64,
+          "value": "C"
+        },
+        {
+          "start": 3.64,
+          "end": 3.75,
+          "value": "H"
+        },
+        {
+          "start": 3.75,
+          "end": 3.8,
+          "value": "E"
+        },
+        {
+          "start": 3.8,
+          "end": 3.92,
+          "value": "F"
+        },
+        {
+          "start": 3.92,
+          "end": 3.96,
+          "value": "A"
+        },
+        {
+          "start": 3.96,
+          "end": 4.04,
+          "value": "B"
+        },
+        {
+          "start": 4.04,
+          "end": 4.12,
+          "value": "A"
+        },
+        {
+          "start": 4.12,
+          "end": 4.3,
+          "value": "C"
+        },
+        {
+          "start": 4.3,
+          "end": 4.44,
+          "value": "B"
+        },
+        {
+          "start": 4.44,
+          "end": 4.97,
+          "value": "X"
+        },
+        {
+          "start": 4.97,
+          "end": 5.51,
+          "value": "B"
+        },
+        {
+          "start": 5.51,
+          "end": 5.58,
+          "value": "E"
+        },
+        {
+          "start": 5.58,
+          "end": 5.66,
+          "value": "A"
+        },
+        {
+          "start": 5.66,
+          "end": 5.81,
+          "value": "C"
+        },
+        {
+          "start": 5.81,
+          "end": 6.02,
+          "value": "B"
+        },
+        {
+          "start": 6.02,
+          "end": 6.3,
+          "value": "C"
+        },
+        {
+          "start": 6.3,
+          "end": 6.51,
+          "value": "B"
+        },
+        {
+          "start": 6.51,
+          "end": 6.65,
+          "value": "D"
+        },
+        {
+          "start": 6.65,
+          "end": 6.79,
+          "value": "C"
+        },
+        {
+          "start": 6.79,
+          "end": 7.0,
+          "value": "B"
+        },
+        {
+          "start": 7.0,
+          "end": 7.07,
+          "value": "G"
+        },
+        {
+          "start": 7.07,
+          "end": 7.49,
+          "value": "F"
+        },
+        {
+          "start": 7.49,
+          "end": 7.56,
+          "value": "C"
+        },
+        {
+          "start": 7.56,
+          "end": 7.63,
+          "value": "D"
+        },
+        {
+          "start": 7.63,
+          "end": 7.71,
+          "value": "A"
+        },
+        {
+          "start": 7.71,
+          "end": 7.8,
+          "value": "C"
+        },
+        {
+          "start": 7.8,
+          "end": 8.08,
+          "value": "F"
+        },
+        {
+          "start": 8.08,
+          "end": 8.36,
+          "value": "B"
+        },
+        {
+          "start": 8.36,
+          "end": 8.64,
+          "value": "C"
+        },
+        {
+          "start": 8.64,
+          "end": 8.78,
+          "value": "E"
+        },
+        {
+          "start": 8.78,
+          "end": 8.92,
+          "value": "B"
+        },
+        {
+          "start": 8.92,
+          "end": 9.0,
+          "value": "A"
+        },
+        {
+          "start": 9.0,
+          "end": 9.4,
+          "value": "B"
+        },
+        {
+          "start": 9.4,
+          "end": 9.92,
+          "value": "X"
+        },
+        {
+          "start": 9.92,
+          "end": 10.37,
+          "value": "B"
+        },
+        {
+          "start": 10.37,
+          "end": 10.44,
+          "value": "C"
+        },
+        {
+          "start": 10.44,
+          "end": 10.58,
+          "value": "B"
+        },
+        {
+          "start": 10.58,
+          "end": 10.65,
+          "value": "C"
+        },
+        {
+          "start": 10.65,
+          "end": 10.73,
+          "value": "A"
+        },
+        {
+          "start": 10.73,
+          "end": 11.03,
+          "value": "F"
+        },
+        {
+          "start": 11.03,
+          "end": 11.1,
+          "value": "B"
+        },
+        {
+          "start": 11.1,
+          "end": 11.59,
+          "value": "C"
+        },
+        {
+          "start": 11.59,
+          "end": 11.67,
+          "value": "A"
+        },
+        {
+          "start": 11.67,
+          "end": 11.88,
+          "value": "F"
+        },
+        {
+          "start": 11.88,
+          "end": 11.96,
+          "value": "A"
+        },
+        {
+          "start": 11.96,
+          "end": 12.25,
+          "value": "B"
+        },
+        {
+          "start": 12.25,
+          "end": 12.32,
+          "value": "E"
+        },
+        {
+          "start": 12.32,
+          "end": 12.55,
+          "value": "B"
+        },
+        {
+          "start": 12.55,
+          "end": 12.69,
+          "value": "C"
+        },
+        {
+          "start": 12.69,
+          "end": 12.76,
+          "value": "B"
+        },
+        {
+          "start": 12.76,
+          "end": 13.11,
+          "value": "F"
+        },
+        {
+          "start": 13.11,
+          "end": 13.19,
+          "value": "A"
+        },
+        {
+          "start": 13.19,
+          "end": 13.25,
+          "value": "F"
+        },
+        {
+          "start": 13.25,
+          "end": 13.3,
+          "value": "B"
+        },
+        {
+          "start": 13.3,
+          "end": 13.38,
+          "value": "A"
+        },
+        {
+          "start": 13.38,
+          "end": 13.6,
+          "value": "F"
+        },
+        {
+          "start": 13.6,
+          "end": 13.74,
+          "value": "C"
+        },
+        {
+          "start": 13.74,
+          "end": 14.09,
+          "value": "B"
+        },
+        {
+          "start": 14.09,
+          "end": 14.42,
+          "value": "X"
+        },
+        {
+          "start": 14.42,
+          "end": 14.53,
+          "value": "B"
+        },
+        {
+          "start": 14.53,
+          "end": 14.6,
+          "value": "H"
+        },
+        {
+          "start": 14.6,
+          "end": 14.67,
+          "value": "D"
+        },
+        {
+          "start": 14.67,
+          "end": 14.75,
+          "value": "A"
+        },
+        {
+          "start": 14.75,
+          "end": 15.09,
+          "value": "B"
+        },
+        {
+          "start": 15.09,
+          "end": 15.3,
+          "value": "F"
+        },
+        {
+          "start": 15.3,
+          "end": 15.37,
+          "value": "B"
+        },
+        {
+          "start": 15.37,
+          "end": 15.44,
+          "value": "D"
+        },
+        {
+          "start": 15.44,
+          "end": 15.52,
+          "value": "A"
+        },
+        {
+          "start": 15.52,
+          "end": 15.59,
+          "value": "C"
+        },
+        {
+          "start": 15.59,
+          "end": 16.01,
+          "value": "B"
+        },
+        {
+          "start": 16.01,
+          "end": 16.03,
+          "value": "X"
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 0.25,
+          "endSec": 8.66,
+          "speakerBn": "রাফি (কথক)",
+          "textBn": "বাবারা হয়তো মুখে কখনো ভালোবাসি বলে না। কিন্তু নীরবে সারাজীবন আমাদের জন্যে ছায়া হইয়া থাকে।"
+        },
+        {
+          "startSec": 8.46,
+          "endSec": 16.23,
+          "speakerBn": "রাফি (কথক)",
+          "textBn": "আপনার আব্বার এমন কোনো নীরব ত্যাগের কথা মনে পড়লে, কমেন্টে লিখে জানাইয়েন।"
+        }
+      ],
+      "isOutro": true
+    }
+  ]
+}

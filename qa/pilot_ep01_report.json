@@ -1,0 +1,43 @@
+{
+  "episode_id": "ep_0001_shesh_bikeler_chithi",
+  "duration_sec": 62.14,
+  "frames": 1491,
+  "render_time_sec": 105.14,
+  "mp4_size_mb": 20.76,
+  "thumbnail_size_kb": 1338.3,
+  "scenes_qa": [
+    {
+      "scene_id": "sc_01",
+      "duration_sec": 13.88,
+      "lufs": "-15.58",
+      "true_peak": "-1.00",
+      "viseme_cues": 69
+    },
+    {
+      "scene_id": "sc_02",
+      "duration_sec": 11.57,
+      "lufs": "-14.52",
+      "true_peak": "-1.00",
+      "viseme_cues": 67
+    },
+    {
+      "scene_id": "sc_03",
+      "duration_sec": 20.06,
+      "lufs": "-14.41",
+      "true_peak": "-1.00",
+      "viseme_cues": 98
+    },
+    {
+      "scene_id": "sc_04",
+      "duration_sec": 16.53,
+      "lufs": "-15.63",
+      "true_peak": "-1.00",
+      "viseme_cues": 97
+    }
+  ],
+  "video_sha256": "72fcbe28ba4f4f86...",
+  "thumbnail_sha256": "8aec08d1ad3c4ad7...",
+  "metadata_sha256": "6d09ac9c235f35e7...",
+  "publish_gate_blocked_until_approved": true,
+  "incremental_cost_usd": 0.0
+}
