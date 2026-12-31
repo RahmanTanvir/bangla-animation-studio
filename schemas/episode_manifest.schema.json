@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BanglaAnimationEpisodeManifest",
+  "type": "object",
+  "required": ["episode_id", "title_bn", "language", "resolution", "fps", "characters", "scenes", "audio_master", "compliance"],
+  "properties": {
+    "episode_id": { "type": "string", "pattern": "^ep_[0-9]{4}_[a-z0-9_]+$" },
+    "series_name": { "type": "string" },
+    "title_bn": { "type": "string", "minLength": 5 },
+    "title_en": { "type": "string" },
+    "language": { "type": "string", "const": "bn-BD" },
+    "resolution": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "enum": [1920, 1280, 1080] },
+        "height": { "type": "integer", "enum": [1080, 720, 1920] }
+      }
+    },
+    "fps": { "type": "integer", "enum": [24, 30] },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name_bn", "rig_asset_id", "voice_profile"],
+        "properties": {
+          "id": { "type": "string" },
+          "name_bn": { "type": "string" },
+          "rig_asset_id": { "type": "string" },
+          "voice_profile": {
+            "type": "object",
+            "required": ["provider", "voice_id"],
+            "properties": {
+              "provider": { "type": "string", "enum": ["gemini-tts", "edge-tts", "piper"] },
+              "voice_id": { "type": "string" },
+              "style_prompt": { "type": "string" },
+              "rate": { "type": "string" },
+              "pitch": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "environment_asset_id", "time_of_day", "camera", "dialogue", "transition_out"],
+        "properties": {
+          "scene_id": { "type": "string" },
+          "environment_asset_id": { "type": "string" },
+          "time_of_day": { "type": "string", "enum": ["dawn", "morning", "noon", "afternoon", "dusk", "night", "rainy"] },
+          "camera": {
+            "type": "object",
+            "required": ["shot_type", "movement"],
+            "properties": {
+              "shot_type": { "type": "string", "enum": ["establishing", "wide", "medium", "close_up", "over_shoulder"] },
+              "movement": { "type": "string", "enum": ["static", "slow_zoom_in", "slow_zoom_out", "pan_left", "pan_right", "parallax_drift"] }
+            }
+          },
+          "dialogue": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["line_id", "speaker_id", "text_bn", "emotion"],
+              "properties": {
+                "line_id": { "type": "string" },
+                "speaker_id": { "type": "string" },
+                "text_bn": { "type": "string" },
+                "pronunciation_override": { "type": "string" },
+                "emotion": { "type": "string", "enum": ["neutral", "warm", "sad", "tense", "angry", "nostalgic", "hopeful", "whisper"] },
+                "audio_file": { "type": "string" },
+                "viseme_file": { "type": "string" },
+                "pause_after_ms": { "type": "integer", "minimum": 0, "maximum": 3000 }
+              }
+            }
+          },
+          "sfx": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["asset_id", "offset_ms", "volume_db"],
+              "properties": {
+                "asset_id": { "type": "string" },
+                "offset_ms": { "type": "integer", "minimum": 0 },
+                "volume_db": { "type": "number", "minimum": -40, "maximum": 0 }
+              }
+            }
+          },
+          "transition_out": { "type": "string", "enum": ["cut", "crossfade", "fade_black", "dip_warm"] }
+        }
+      }
+    },
+    "audio_master": {
+      "type": "object",
+      "required": ["target_lufs", "true_peak_db"],
+      "properties": {
+        "target_lufs": { "type": "number", "const": -14.0 },
+        "true_peak_db": { "type": "number", "maximum": -1.0 },
+        "bgm_asset_id": { "type": "string" }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "required": ["original_ip_verified", "synthetic_content_disclosure", "human_approval_required"],
+      "properties": {
+        "original_ip_verified": { "type": "boolean", "const": true },
+        "synthetic_content_disclosure": { "type": "boolean" },
+        "human_approval_required": { "type": "boolean", "const": true }
+      }
+    }
+  }
+}

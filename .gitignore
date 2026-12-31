@@ -1,0 +1,29 @@
+# Secrets & Credentials (NEVER COMMIT)
+.env
+.env.*
+secrets/
+*.pem
+*.key
+client_secret*.json
+token.json
+oauth_tokens/
+config/studio.config.json
+
+# Local runtime state & caches
+db/studio.db
+db/*.db-journal
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+
+# Large media & build outputs
+renders/
+tmp/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.mkv
+!tests/fixtures/**
