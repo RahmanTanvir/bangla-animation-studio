@@ -1,0 +1,220 @@
+{
+  "durationInFrames": 169,
+  "backgroundImage": "env_veranda_monsoon.jpg",
+  "audioFile": "test_scene_master.wav",
+  "speakerNameBn": "আম্মা",
+  "subtitleText": "বাবা, একটু বস না। বাইরে কী বৃষ্টি নামলো দেখ, চা-টা ঠান্ডা হয়ে গেল তো।",
+  "emotion": "warm",
+  "mouthCues": [
+    {
+      "start": 0.3,
+      "end": 0.35,
+      "value": "B"
+    },
+    {
+      "start": 0.35,
+      "end": 0.43,
+      "value": "A"
+    },
+    {
+      "start": 0.43,
+      "end": 0.44,
+      "value": "X"
+    },
+    {
+      "start": 0.44,
+      "end": 0.48,
+      "value": "C"
+    },
+    {
+      "start": 0.48,
+      "end": 0.56,
+      "value": "A"
+    },
+    {
+      "start": 0.56,
+      "end": 0.85,
+      "value": "C"
+    },
+    {
+      "start": 0.85,
+      "end": 1.36,
+      "value": "B"
+    },
+    {
+      "start": 1.36,
+      "end": 1.44,
+      "value": "A"
+    },
+    {
+      "start": 1.44,
+      "end": 1.61,
+      "value": "E"
+    },
+    {
+      "start": 1.61,
+      "end": 1.82,
+      "value": "B"
+    },
+    {
+      "start": 1.82,
+      "end": 1.96,
+      "value": "C"
+    },
+    {
+      "start": 1.96,
+      "end": 2.24,
+      "value": "B"
+    },
+    {
+      "start": 2.24,
+      "end": 2.38,
+      "value": "X"
+    },
+    {
+      "start": 2.38,
+      "end": 2.57,
+      "value": "B"
+    },
+    {
+      "start": 2.57,
+      "end": 2.64,
+      "value": "G"
+    },
+    {
+      "start": 2.64,
+      "end": 2.75,
+      "value": "A"
+    },
+    {
+      "start": 2.75,
+      "end": 2.91,
+      "value": "C"
+    },
+    {
+      "start": 2.91,
+      "end": 3.12,
+      "value": "B"
+    },
+    {
+      "start": 3.12,
+      "end": 3.2,
+      "value": "A"
+    },
+    {
+      "start": 3.2,
+      "end": 3.65,
+      "value": "B"
+    },
+    {
+      "start": 3.65,
+      "end": 3.79,
+      "value": "C"
+    },
+    {
+      "start": 3.79,
+      "end": 3.9,
+      "value": "A"
+    },
+    {
+      "start": 3.9,
+      "end": 3.94,
+      "value": "E"
+    },
+    {
+      "start": 3.94,
+      "end": 4.02,
+      "value": "A"
+    },
+    {
+      "start": 4.02,
+      "end": 4.13,
+      "value": "C"
+    },
+    {
+      "start": 4.13,
+      "end": 4.41,
+      "value": "B"
+    },
+    {
+      "start": 4.41,
+      "end": 4.55,
+      "value": "X"
+    },
+    {
+      "start": 4.55,
+      "end": 4.68,
+      "value": "B"
+    },
+    {
+      "start": 4.68,
+      "end": 4.75,
+      "value": "G"
+    },
+    {
+      "start": 4.75,
+      "end": 4.89,
+      "value": "F"
+    },
+    {
+      "start": 4.89,
+      "end": 4.97,
+      "value": "B"
+    },
+    {
+      "start": 4.97,
+      "end": 5.04,
+      "value": "C"
+    },
+    {
+      "start": 5.04,
+      "end": 5.12,
+      "value": "A"
+    },
+    {
+      "start": 5.12,
+      "end": 5.23,
+      "value": "C"
+    },
+    {
+      "start": 5.23,
+      "end": 5.44,
+      "value": "B"
+    },
+    {
+      "start": 5.44,
+      "end": 5.65,
+      "value": "C"
+    },
+    {
+      "start": 5.65,
+      "end": 5.72,
+      "value": "H"
+    },
+    {
+      "start": 5.72,
+      "end": 6.14,
+      "value": "C"
+    },
+    {
+      "start": 6.14,
+      "end": 6.21,
+      "value": "B"
+    },
+    {
+      "start": 6.21,
+      "end": 6.35,
+      "value": "E"
+    },
+    {
+      "start": 6.35,
+      "end": 6.42,
+      "value": "F"
+    },
+    {
+      "start": 6.42,
+      "end": 6.51,
+      "value": "X"
+    }
+  ]
+}

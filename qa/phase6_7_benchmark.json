@@ -1,0 +1,17 @@
+{
+  "speech_duration_sec": 6.21,
+  "video_duration_sec": 7.06,
+  "frames": 169,
+  "fps": 24,
+  "resolution": "1920x1080",
+  "viseme_cues": 42,
+  "rhubarb_time_sec": 1.06,
+  "audio_master_time_sec": 0.27,
+  "remotion_render_time_sec": 14.62,
+  "realtime_factor": 0.483,
+  "estimated_5min_render_min_2vcpu": 10.4,
+  "lufs_integrated": "-14.01",
+  "true_peak_db": "-1.00",
+  "mp4_size_mb": 2.66,
+  "qa_passed": true
+}
