@@ -1,4 +1,4 @@
-name: Daily Bangla Episode Production (Halts for Approval)
+name: Daily Bangla Episode Production (Private Review Upload)
 
 on:
   schedule:
@@ -6,30 +6,32 @@ on:
     - cron: "0 2 * * *"
   workflow_dispatch:
     inputs:
-      episode_id:
-        description: "Episode ID to build/package"
-        required: true
-        default: "ep_0001_v3_purono_trunk_ep1"
       dry_run:
-        description: "Run preflight + QA + approval packager without full re-render"
+        description: "Generate & QA-validate Bangla script only (skip render & private upload)"
         type: boolean
-        default: true
+        default: false
+      skip_upload:
+        description: "Render full episode without uploading private draft to YouTube"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 jobs:
-  produce-and-request-approval:
-    # Scheduled runs stay safely paused until repo variable ENABLE_DAILY_AUTONOMOUS_PRODUCTION == 'true'
+  produce-private-review-episode:
+    # Scheduled runs stay paused until repo variable ENABLE_DAILY_AUTONOMOUS_PRODUCTION == 'true'
     if: github.event_name == 'workflow_dispatch' || vars.ENABLE_DAILY_AUTONOMOUS_PRODUCTION == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     env:
       STUDIO_ALLOW_PAID_BILLING: "false"
       STUDIO_MAX_DAILY_SPEND_USD: "0.00"
       STUDIO_REQUIRE_EXACT_HASH_APPROVAL: "true"
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -50,45 +52,54 @@ jobs:
           curl -sL https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip -o /tmp/rhubarb.zip
           unzip -qo /tmp/rhubarb.zip -d tools/rhubarb
 
-      - name: Restore Remotion & Scene Checkpoint Cache
+      - name: Restore Remotion Cache
         uses: actions/cache@v4
         with:
           path: |
             renderer/node_modules
-            qa/checkpoints
-            qa/scenes_v3
-          key: studio-cache-${{ hashFiles('renderer/package-lock.json') }}
+          key: studio-remotion-${{ hashFiles('renderer/package-lock.json') }}
 
       - name: Install Python & Remotion dependencies
         run: |
-          pip install --quiet pytest jsonschema pillow pydub pyyaml google-api-python-client google-auth-oauthlib requests
+          pip install --quiet pytest jsonschema pillow pydub pyyaml google-api-python-client google-auth-oauthlib google-auth-httplib2 requests
           cd renderer && npm ci --silent
 
-      - name: Preflight Guardrails & Checkpointed Production
+      - name: Run Autonomous Daily Episode Generator & Private YouTube Upload
         run: |
-          EP_ID="${{ inputs.episode_id || 'ep_0001_v3_purono_trunk_ep1' }}"
-          PYTHONPATH=. python pipelines/cloud_orchestrator.py --episode-id "$EP_ID" --preflight-only
-          if [ "${{ inputs.dry_run }}" != "true" ]; then
-            PYTHONPATH=. python pipelines/build_demo_v3.py --render-range 0 5
-            PYTHONPATH=. python pipelines/build_demo_v3.py --render-range 5 10 --concat
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAGS="$FLAGS --dry-run"
+          fi
+          if [ "${{ inputs.skip_upload }}" = "true" ]; then
+            FLAGS="$FLAGS --skip-upload"
+          fi
+          PYTHONPATH=. python pipelines/daily_episode_generator.py $FLAGS
+
+      - name: Open GitHub Approval Issue (Monitored by Gemini App at 9:00 AM BDT)
+        if: inputs.dry_run != true
+        run: |
+          if [ -f "qa/latest_approval_issue.md" ] && [ -f "qa/latest_episode_id.txt" ]; then
+            EP_ID=$(cat qa/latest_episode_id.txt)
+            gh issue create \
+              --title "[Approval Required] ${EP_ID}" \
+              --body-file qa/latest_approval_issue.md
           fi
 
-      - name: Emit Exact-Hash Approval Package
+      - name: Persist Episode Continuity State to studio.db
+        if: inputs.dry_run != true
         run: |
-          EP_ID="${{ inputs.episode_id || 'ep_0001_v3_purono_trunk_ep1' }}"
-          if [ -f "qa/${EP_ID}_metadata.json" ]; then
-            PYTHONPATH=. python pipelines/cloud_orchestrator.py \
-              --episode-id "$EP_ID" \
-              --emit-approval-request "qa/${EP_ID}_approval_request.md"
-          fi
+          git config user.name "Bangla Studio Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add db/studio.db qa/*_metadata.json || true
+          git diff --cached --quiet || git commit -m "chore(studio): record generated episode $(cat qa/latest_episode_id.txt)"
+          git push || true
 
-      - name: Upload QA & Approval Artifacts
+      - name: Upload QA & Issue Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: episode-approval-bundle-${{ github.run_id }}
+          name: daily-episode-qa-${{ github.run_id }}
           path: |
-            qa/*_approval_request.md
+            qa/latest_approval_issue.md
             qa/*_metadata.json
-            qa/*_qa_report.json
           if-no-files-found: warn
           retention-days: 14
