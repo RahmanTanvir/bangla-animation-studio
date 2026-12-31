@@ -27,3 +27,6 @@ tmp/
 *.mp3
 *.mkv
 !tests/fixtures/**
+
+# Downloaded local tool binaries
+tools/
