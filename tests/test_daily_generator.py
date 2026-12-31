@@ -8,6 +8,7 @@ import sqlite3
 import wave
 
 from pipelines.approval_gate import sha256_file
+from pipelines.db_init import ensure_studio_db
 from pipelines.daily_episode_generator import (
     emit_private_review_issue_markdown,
     get_next_episode_context,
@@ -75,7 +76,7 @@ def _make_sample_script() -> dict:
 
 def test_next_episode_context_increments_from_db(tmp_path: Path):
     db_path = tmp_path / "studio.db"
-    shutil.copy2(ROOT / "db" / "studio.db", db_path)
+    ensure_studio_db(db_path)
     ctx = get_next_episode_context(db_path)
     assert ctx["next_number"] >= 2
     assert ctx["episode_id"].startswith(f"ep_{ctx['next_number']:04d}_")
@@ -103,7 +104,7 @@ def test_pcm16_to_wav_creates_valid_24khz_wav(tmp_path: Path):
 
 def test_private_review_draft_upload_hardcoded_private_and_issue_md(tmp_path: Path):
     db_path = tmp_path / "studio.db"
-    shutil.copy2(ROOT / "db" / "studio.db", db_path)
+    ensure_studio_db(db_path)
 
     ep_id = "ep_0002_test"
     v_path = tmp_path / f"{ep_id}.mp4"

@@ -17,6 +17,7 @@ import yaml
 
 from pipelines.approval_cli import inspect_episode, record_decision
 from pipelines.approval_gate import sha256_file
+from pipelines.db_init import ensure_studio_db
 from pipelines.cloud_orchestrator import (
     CheckpointStore,
     generate_approval_request_markdown,
@@ -39,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def _init_temp_studio_db(tmp_path: Path) -> tuple[Path, Path, Path, Path, str]:
     db_path = tmp_path / "studio.db"
-    shutil.copy2(ROOT / "db" / "studio.db", db_path)
+    ensure_studio_db(db_path)
 
     ep_id = "ep_test_9001"
     v_path = tmp_path / f"{ep_id}.mp4"

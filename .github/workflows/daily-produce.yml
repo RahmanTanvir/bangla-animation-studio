@@ -90,7 +90,7 @@ jobs:
         run: |
           git config user.name "Bangla Studio Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add db/studio.db qa/*_metadata.json || true
+          git add config/episode_state.json qa/*_metadata.json || true
           git diff --cached --quiet || git commit -m "chore(studio): record generated episode $(cat qa/latest_episode_id.txt)"
           git push || true
 

@@ -15,6 +15,8 @@ import sqlite3
 import sys
 from typing import Any
 
+from pipelines.db_init import ensure_studio_db
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = ROOT / "db" / "studio.db"
 DEFAULT_REPORT = ROOT / "analytics" / "continuous_improvement_report.md"
@@ -51,6 +53,7 @@ def fetch_youtube_analytics_for_published(
     db_path: Path,
     analytics_service: Any | None = None,
 ) -> list[dict]:
+    ensure_studio_db(db_path)
     """Query YouTube Analytics API v2 for all episodes with a youtube_video_id."""
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row
@@ -110,6 +113,7 @@ def fetch_youtube_analytics_for_published(
 
 
 def generate_improvement_recommendations(db_path: Path, report_path: Path = DEFAULT_REPORT) -> dict:
+    ensure_studio_db(db_path)
     """Analyze latest snapshots and produce concrete creative/production recommendations."""
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row

@@ -35,6 +35,7 @@ import requests
 
 from config.secrets_loader import load_settings
 from pipelines.approval_gate import sha256_file
+from pipelines.db_init import ensure_studio_db
 from pipelines.audio_master import extract_visemes, probe_media
 from pipelines.build_demo_v3 import build_subtitles_by_char_weight, mix_scene_audio, validate_cast_on_screen
 from pipelines.qa_validator import evaluate_audio_and_visemes
@@ -46,6 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = ROOT / "db" / "studio.db"
 PUBLIC_DIR = ROOT / "renderer" / "public"
 VOICE_CAST_PATH = ROOT / "config" / "voice_cast.json"
+STATE_PATH = ROOT / "config" / "episode_state.json"
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 SCRIPT_MODEL = "gemini-2.5-flash"
@@ -79,6 +81,13 @@ def load_voice_cast() -> dict[str, str]:
 
 
 def get_next_episode_context(db_path: Path) -> dict:
+    ensure_studio_db(db_path)
+    date_slug = datetime.now(timezone.utc).strftime("%Y%m%d")
+
+    state = {}
+    if STATE_PATH.exists():
+        state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row
         row = conn.execute(
@@ -90,23 +99,17 @@ def get_next_episode_context(db_path: Path) -> dict:
             """
         ).fetchone()
 
-    if not row:
-        return {
-            "next_number": 2,
-            "episode_id": f"ep_0002_{datetime.now(timezone.utc).strftime('%Y%m%d')}",
-            "series_name": "পুরনো ট্রাংকের গোপন দলিল",
-            "previous_title_bn": "আব্বার ৩০০ টাকা বাকি... অথচ পুরনো ট্রাংকে ১২ লাখের দলিল! | পর্ব ১ | বাংলা গল্প",
-            "previous_cliffhanger": "মাঝরাতে বড় চাচা জানালার বাইরে থেকে ফোন দিয়ে রাফিকে জিজ্ঞেস করেন: 'তুই কি ওই পুরনো ট্রাংকটা খুলছিস?'",
-        }
+    db_num = int(row["episode_number"] or 0) if row else 0
+    st_num = int(state.get("last_episode_number", 1))
+    last_num = max(db_num, st_num, 1)
+    next_num = last_num + 1
 
-    next_num = int(row["episode_number"] or 1) + 1
-    date_slug = datetime.now(timezone.utc).strftime("%Y%m%d")
     return {
         "next_number": next_num,
         "episode_id": f"ep_{next_num:04d}_{date_slug}",
-        "series_name": row["series_name"] or "পুরনো ট্রাংকের গোপন দলিল",
-        "previous_title_bn": row["title_bn"],
-        "previous_cliffhanger": "আগের পর্বের শেষের চমকে দেওয়া রহস্য থেকে সরাসরি গল্পটি শুরু হবে।",
+        "series_name": state.get("series_name") or (row["series_name"] if row else None) or "পুরনো ট্রাংকের গোপন দলিল",
+        "previous_title_bn": state.get("last_title_bn") or (row["title_bn"] if row else "পর্ব ১"),
+        "previous_cliffhanger": state.get("last_cliffhanger_bn") or "আগের পর্বের শেষের চমকে দেওয়া রহস্য থেকে সরাসরি গল্পটি শুরু হবে।",
     }
 
 
@@ -530,6 +533,20 @@ def run_daily_production(
     issue_md = ROOT / "qa" / "latest_approval_issue.md"
     emit_private_review_issue_markdown(ep_id, metadata["title_bn"], final_dur, v_sha, t_sha, upload_res, issue_md)
     (ROOT / "qa" / "latest_episode_id.txt").write_text(ep_id, encoding="utf-8")
+    STATE_PATH.write_text(
+        json.dumps(
+            {
+                "series_name": ctx["series_name"],
+                "last_episode_number": ctx["next_number"],
+                "last_episode_id": ep_id,
+                "last_title_bn": metadata["title_bn"],
+                "last_cliffhanger_bn": script.get("ending_twist_bn", ""),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
     return {
         "episode_id": ep_id,
