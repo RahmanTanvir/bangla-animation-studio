@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -102,5 +103,6 @@ def test_bangla_fonts_and_yt_dlp_available():
     res_font = subprocess.run(["fc-list", ":lang=bn"], capture_output=True, text=True, check=True)
     assert "Noto" in res_font.stdout
 
-    res_yt = subprocess.run([str(VENV_BIN / "yt-dlp"), "--version"], capture_output=True, text=True, check=True)
+    yt_bin = shutil.which("yt-dlp") or str(VENV_BIN / "yt-dlp")
+    res_yt = subprocess.run([yt_bin, "--version"], capture_output=True, text=True, check=True)
     assert res_yt.stdout.strip()

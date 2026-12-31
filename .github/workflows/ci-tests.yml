@@ -14,20 +14,33 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.11 & Node 22
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
-      - name: Install system media tools (FFmpeg, espeak-ng, Bangla fonts)
+      - name: Install system media tools (FFmpeg, espeak-ng, Bangla fonts, Rhubarb)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-noto-core
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-noto-core unzip curl
+          mkdir -p tools/rhubarb
+          curl -sL https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip -o /tmp/rhubarb.zip
+          unzip -qo /tmp/rhubarb.zip -d tools/rhubarb
 
-      - name: Install Python dependencies
+      - name: Restore Remotion Cache
+        uses: actions/cache@v4
+        with:
+          path: renderer/node_modules
+          key: studio-remotion-${{ hashFiles('renderer/package-lock.json') }}
+
+      - name: Install Python & Remotion dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest jsonschema pillow pydub pyyaml yt-dlp google-api-python-client google-auth-oauthlib google-auth-httplib2 requests
+          pip install --quiet pytest jsonschema pillow pydub pyyaml yt-dlp edge-tts faster-whisper google-api-python-client google-auth-oauthlib google-auth-httplib2 requests
+          cd renderer && npm ci --silent
 
       - name: Run Studio QA & Guardrail Test Suite
         env:
