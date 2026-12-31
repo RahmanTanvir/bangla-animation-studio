@@ -1,0 +1,63 @@
+{
+  "episode_id": "ep_0001_v2_purono_trunk_ep1",
+  "duration_sec": 203.05,
+  "frames": 4873,
+  "render_time_sec": 307.81,
+  "mp4_size_mb": 62.35,
+  "scenes_qa": [
+    {
+      "scene_id": "sc_01",
+      "duration_sec": 29.59,
+      "lufs": "-14.76",
+      "true_peak": "-1.00",
+      "viseme_cues": 169
+    },
+    {
+      "scene_id": "sc_02",
+      "duration_sec": 32.14,
+      "lufs": "-15.32",
+      "true_peak": "-1.00",
+      "viseme_cues": 175
+    },
+    {
+      "scene_id": "sc_03",
+      "duration_sec": 34.57,
+      "lufs": "-15.80",
+      "true_peak": "-1.00",
+      "viseme_cues": 217
+    },
+    {
+      "scene_id": "sc_04",
+      "duration_sec": 34.58,
+      "lufs": "-14.97",
+      "true_peak": "-1.00",
+      "viseme_cues": 191
+    },
+    {
+      "scene_id": "sc_05",
+      "duration_sec": 51.24,
+      "lufs": "-15.25",
+      "true_peak": "-1.00",
+      "viseme_cues": 265
+    },
+    {
+      "scene_id": "sc_06",
+      "duration_sec": 20.83,
+      "lufs": "-14.65",
+      "true_peak": "-1.00",
+      "viseme_cues": 128
+    }
+  ],
+  "story_qa_checks": {
+    "strong_cold_hook": true,
+    "sufficient_scene_count": true,
+    "connected_transition_hooks": true,
+    "unexpected_ending_twist": true,
+    "target_episode_length": true
+  },
+  "video_sha256": "389ef0b7509c7a00...",
+  "thumbnail_sha256": "92280ebdb52a24da...",
+  "metadata_sha256": "1a9d38a500fc11f9...",
+  "publish_gate_blocked_until_approved": true,
+  "incremental_cost_usd": 0.0
+}

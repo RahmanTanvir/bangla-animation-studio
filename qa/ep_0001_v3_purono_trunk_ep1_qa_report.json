@@ -1,0 +1,111 @@
+{
+  "scenes": [
+    {
+      "scene_id": "sc_01",
+      "duration_sec": 47.27,
+      "lufs": "-13.57",
+      "true_peak": "-1.48",
+      "viseme_cues": 276,
+      "on_screen_characters": [
+        "rafi"
+      ]
+    },
+    {
+      "scene_id": "sc_02",
+      "duration_sec": 65.83,
+      "lufs": "-13.59",
+      "true_peak": "-1.90",
+      "viseme_cues": 369,
+      "on_screen_characters": [
+        "dokandar",
+        "rafi"
+      ]
+    },
+    {
+      "scene_id": "sc_03",
+      "duration_sec": 60.75,
+      "lufs": "-15.05",
+      "true_peak": "-1.00",
+      "viseme_cues": 366,
+      "on_screen_characters": [
+        "dokandar",
+        "rafi"
+      ]
+    },
+    {
+      "scene_id": "sc_04",
+      "duration_sec": 65.29,
+      "lufs": "-13.54",
+      "true_peak": "-1.92",
+      "viseme_cues": 405,
+      "on_screen_characters": [
+        "rafi"
+      ]
+    },
+    {
+      "scene_id": "sc_05",
+      "duration_sec": 58.45,
+      "lufs": "-14.64",
+      "true_peak": "-1.00",
+      "viseme_cues": 361,
+      "on_screen_characters": [
+        "amma",
+        "rafi"
+      ]
+    },
+    {
+      "scene_id": "sc_06",
+      "duration_sec": 56.7,
+      "lufs": "-13.57",
+      "true_peak": "-1.24",
+      "viseme_cues": 366,
+      "on_screen_characters": [
+        "rafi"
+      ]
+    },
+    {
+      "scene_id": "sc_07",
+      "duration_sec": 64.68,
+      "lufs": "-14.73",
+      "true_peak": "-1.00",
+      "viseme_cues": 404,
+      "on_screen_characters": [
+        "rafi"
+      ]
+    },
+    {
+      "scene_id": "sc_08",
+      "duration_sec": 55.03,
+      "lufs": "-14.81",
+      "true_peak": "-1.00",
+      "viseme_cues": 346,
+      "on_screen_characters": [
+        "amma",
+        "rafi"
+      ]
+    },
+    {
+      "scene_id": "sc_09",
+      "duration_sec": 66.59,
+      "lufs": "-13.53",
+      "true_peak": "-1.48",
+      "viseme_cues": 375,
+      "on_screen_characters": []
+    },
+    {
+      "scene_id": "sc_10",
+      "duration_sec": 51.81,
+      "lufs": "-13.58",
+      "true_peak": "-1.81",
+      "viseme_cues": 308,
+      "on_screen_characters": []
+    }
+  ],
+  "story_qa": {
+    "strong_cold_hook": true,
+    "sufficient_scene_count": true,
+    "connected_transition_hooks": true,
+    "unexpected_ending_twist": true,
+    "target_episode_length": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "episode_id": "ep_0001_v3_purono_trunk_ep1",
+  "created_at": "2026-12-31T15:15:30.046006+00:00",
+  "completed_stages": {
+    "preflight_guardrails": {
+      "status": "COMPLETED",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "detail": "{\"allow_paid_billing\": false, \"max_daily_spend_usd\": 0.0, \"require_exact_hash_approval\": true, \"db_ready\": true}",
+      "completed_at": "2026-12-31T15:15:30.046158+00:00"
+    }
+  },
+  "updated_at": "2026-12-31T15:15:30.046161+00:00"
+}
