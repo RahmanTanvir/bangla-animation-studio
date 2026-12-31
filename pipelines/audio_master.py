@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audio preparation, Rhubarb phonetic lip-sync extraction, and two-pass -14 LUFS mastering."""
+"""Audio preparation, Rhubarb phonetic lip-sync extraction, and broadcast two-pass -14 LUFS mastering."""
 import json
 from pathlib import Path
 import re
@@ -40,10 +40,10 @@ def _parse_loudnorm_json(stderr_text: str) -> dict:
 
 
 def master_audio_lufs(input_audio: Path, output_audio: Path, target_lufs: float = -14.0, true_peak: float = -1.0) -> dict:
-    """Apply two-pass linear EBU R128 loudness normalization via FFmpeg loudnorm and return measured stats."""
+    """Apply two-pass EBU R128 loudness normalization with peak-safe makeup so hushed scenes still hit -14 LUFS."""
     output_audio.parent.mkdir(parents=True, exist_ok=True)
 
-    # Pass 1: measure true integrated loudness, LRA, true peak, threshold, and offset
+    # Pass 1: measure true integrated loudness
     pass1_cmd = [
         "ffmpeg", "-y", "-i", str(input_audio),
         "-af", f"loudnorm=I={target_lufs}:TP={true_peak}:LRA=11:print_format=json",
@@ -52,7 +52,6 @@ def master_audio_lufs(input_audio: Path, output_audio: Path, target_lufs: float 
     p1 = subprocess.run(pass1_cmd, capture_output=True, text=True, check=True)
     measured = _parse_loudnorm_json(p1.stderr)
 
-    # Pass 2: linear normalization when valid non-infinite measurements exist
     valid_measured = (
         measured
         and measured.get("input_i") not in (None, "-inf", "inf")
@@ -77,7 +76,45 @@ def master_audio_lufs(input_audio: Path, output_audio: Path, target_lufs: float 
         str(output_audio),
     ]
     p2 = subprocess.run(pass2_cmd, capture_output=True, text=True, check=True)
-    return _parse_loudnorm_json(p2.stderr)
+    stats = _parse_loudnorm_json(p2.stderr)
+
+    # If peak ceiling prevented reaching target_lufs (e.g. hushed whisper with one sharp gasp),
+    # apply transparent lookahead limiter + makeup gain and re-verify
+    try:
+        out_i = float(stats.get("output_i", target_lufs))
+    except (TypeError, ValueError):
+        out_i = target_lufs
+
+    if out_i < target_lufs - 1.5:
+        gain_db = min(6.0, (target_lufs - out_i) + 0.5)
+        tmp_boost = output_audio.with_suffix(".boost.wav")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(output_audio),
+                "-af", f"volume={gain_db:.2f}dB,alimiter=limit=0.84:level=disabled:attack=5:release=50",
+                "-ar", "48000", "-ac", "2",
+                str(tmp_boost),
+            ],
+            capture_output=True,
+            check=True,
+        )
+        tmp_boost.replace(output_audio)
+        p3 = subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(output_audio),
+                "-af", f"loudnorm=I={target_lufs}:TP={true_peak}:LRA=11:print_format=json",
+                "-f", "null", "-",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        re_meas = _parse_loudnorm_json(p3.stderr)
+        if re_meas and re_meas.get("input_i") not in (None, "-inf", "inf"):
+            stats["output_i"] = re_meas["input_i"]
+            stats["output_tp"] = re_meas.get("input_tp", "-1.0")
+
+    return stats
 
 
 def probe_media(media_path: Path) -> dict:

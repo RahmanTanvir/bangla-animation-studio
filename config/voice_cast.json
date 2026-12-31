@@ -1,0 +1,43 @@
+{
+  "studio_voice_cast_version": "1.0",
+  "rule": "Every character has ONE permanently locked Gemini TTS voice across all scenes and episodes. Never swap voices or let one voice read another character's line.",
+  "characters": {
+    "rafi": {
+      "display_name_bn": "রাফি",
+      "role": "Protagonist & Narrator (young Bangladeshi man)",
+      "gemini_voice": "Charon",
+      "edge_tts_fallback": "bn-BD-PradeepNeural",
+      "sprites": {
+        "neutral": "char_rafi_painterly.png",
+        "emotional": "char_rafi_shocked.png"
+      }
+    },
+    "amma": {
+      "display_name_bn": "আম্মা",
+      "role": "Rafi's mother (elderly Bangladeshi mother)",
+      "gemini_voice": "Kore",
+      "edge_tts_fallback": "bn-BD-NabanitaNeural",
+      "sprites": {
+        "neutral": "char_amma_painterly.png",
+        "emotional": "char_amma_pleading.png"
+      }
+    },
+    "dokandar": {
+      "display_name_bn": "রহিম চাচা (দোকানদার)",
+      "role": "Village tea-stall owner",
+      "gemini_voice": "Orus",
+      "edge_tts_fallback": "bn-BD-PradeepNeural",
+      "sprites": {
+        "neutral": "char_dokandar_neutral.png",
+        "emotional": "char_dokandar_serious.png"
+      }
+    },
+    "boro_chacha": {
+      "display_name_bn": "বড় চাচা",
+      "role": "Antagonist uncle (phone call / confrontation)",
+      "gemini_voice": "Fenrir",
+      "edge_tts_fallback": "bn-BD-PradeepNeural",
+      "sprites": {}
+    }
+  }
+}
